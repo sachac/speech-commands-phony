@@ -1,0 +1,36 @@
+A small collection of speech commands for Phony
+
+You will need:
+
+- [[https://github.com/ErikPrantare/phony.el][phony]] set up with =(phony-mode 1)=. Phony is a library for defining command grammars.
+- [[https://github.com/ErikPrantare/cursorfree.el][cursorfree.el]] set up with =(cursorfree-phony-mode 1)=
+- your preferred speech recognition setup; ex:
+  - Orukeet with sachac/whisper.el
+  - [[https://talonvoice.com/][Talon Voice]]
+
+To install:
+
+#+begin_src emacs-lisp
+(use-package speech-commands-phony
+	:vc (:url "https://github.com/sachac/speech-commands-phony")
+	:init
+	(require 'sc-basic)  ; add require lines for the different modules you want, or comment them out
+	(require 'sc-org)
+;;	(require 'sc-subed)
+	)
+#+end_src
+
+If you've checked out the source code, use =loaddefs-generate= in Emacs or =make= at the command prompt to generate the autoloads.
+
+#+begin_src emacs-lisp
+(use-package speech-commands-phony
+	:preface (require 'sc-autoloads)
+	:load-path "~/proj/speech-commands-phony"
+	:init
+	(require 'sc-basic)  ; add require lines for the different modules you want, or comment them out
+	(require 'sc-org)
+;;	(require 'sc-subed)
+	)
+#+end_src
+
+You might not want to use all of these commands. You can undefine a command with =phony-remove-rule=.
